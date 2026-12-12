@@ -1,4 +1,8 @@
 module tb;
+    initial if ($test$plusargs("wave")) begin
+        $dumpfile(`WAVEFILE);
+        $dumpvars(0,tb);
+    end
     bit clk,rst=1,rx=1,start;
     logic [7:0] data,value;
     wire tx,busy,valid,framing;
